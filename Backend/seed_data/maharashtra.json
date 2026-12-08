@@ -1,0 +1,1613 @@
+[
+  {
+    "name": "Ahmednagar",
+    "talukas": [
+      {
+        "name": "Akole",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Jamkhed",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Karjat",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kopargaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nagar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nevasa",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Parner",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Pathardi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Rahata",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Rahuri",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sangamner",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shevgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shrigonda",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shrirampur",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Akola",
+    "talukas": [
+      {
+        "name": "Akola",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Akot",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Balapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Barshitakli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Murtijapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Patur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Telhara",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Amravati",
+    "talukas": [
+      {
+        "name": "Achalpur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Amravati",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Anjangaon Surji",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Bhatkuli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chandur Bazar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chandur Railway",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chikhaldara",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Daryapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Dhamangaon Railway",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Dharni",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Morshi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nandgaon-Khandeshwar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Teosa",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Warud",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Beed",
+    "talukas": [
+      {
+        "name": "Ambajogai",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Ashti",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Beed",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Dharur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Georai",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kaij",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Majalgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Parli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Patoda",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shirur (Kasar)",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Wadwani",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Bhandara",
+    "talukas": [
+      {
+        "name": "Bhandara",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Lakhandur",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Lakhani",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mohadi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Pauni",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sakoli",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Tumsar",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Buldhana",
+    "talukas": [
+      {
+        "name": "Buldhana",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chikhli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Deulgaon Raja",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Jalgaon Jamod",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Khamgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Lonar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Malkapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mehkar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Motala",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nandura",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sangrampur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shegaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sindkhed Raja",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Chandrapur",
+    "talukas": [
+      {
+        "name": "Ballarpur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Bhadravati",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Brahmapuri",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chandrapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chimur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Gondpipri",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Jiwati",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Korpana",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mul",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nagbhid",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Pombhurna",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Rajura",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Saoli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sindewahi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Warora",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Dhule",
+    "talukas": [
+      {
+        "name": "Dhule",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sakri",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shirpur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sindkhede",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Gadchiroli",
+    "talukas": [
+      {
+        "name": "Aheri",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Armori",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Bhamragad",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Chamorshi",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Desaiganj (Vadasa)",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Dhanora",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Etapalli",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Gadchiroli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Korchi",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Kurkheda",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Mulchera",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Sironcha",
+        "is_disaster_affected": false
+      }
+    ]
+  },
+  {
+    "name": "Gondia",
+    "talukas": [
+      {
+        "name": "Amgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Arjuni Morgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Deori",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Gondia",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Goregaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sadak-Arjuni",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Salekasa",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Tirora",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Hingoli",
+    "talukas": [
+      {
+        "name": "Aundha Nagnath",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Basmath",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Hingoli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kalamnuri",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sengaon",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Jalgaon",
+    "talukas": [
+      {
+        "name": "Amalner",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Bhadgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Bhusawal",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Bodwad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chalisgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chopda",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Dharangaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Erandol",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Jalgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Jamner",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Muktainagar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Pachora",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Parola",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Raver",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Yawal",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Jalna",
+    "talukas": [
+      {
+        "name": "Ambad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Badnapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Bhokardan",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Ghansawangi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Jafrabad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Jalna",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mantha",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Partur",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Kolhapur",
+    "talukas": [
+      {
+        "name": "Ajra",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Bhudargad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chandgad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Gadhinglaj",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Gaganbawada",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Hatkanangale",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Kagal",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Karvir",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Panhala",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Radhanagari",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shahuwadi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shirol",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Latur",
+    "talukas": [
+      {
+        "name": "Ahmadpur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Ausa",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chakur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Deoni",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Jalkot",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Latur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nilanga",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Renapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shirur-Anantpal",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Udgir",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Mumbai City",
+    "talukas": []
+  },
+  {
+    "name": "Mumbai Suburban",
+    "talukas": [
+      {
+        "name": "Andheri",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Borivali",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Kurla",
+        "is_disaster_affected": false
+      }
+    ]
+  },
+  {
+    "name": "Nagpur",
+    "talukas": [
+      {
+        "name": "Bhiwapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Hingna",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kalameshwar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kamptee",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Katol",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kuhi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mauda",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nagpur (Rural)",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nagpur (Urban)",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Narkhed",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Parseoni",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Ramtek",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Savner",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Umred",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Nanded",
+    "talukas": [
+      {
+        "name": "Ardhapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Bhokar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Biloli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Deglur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Dharmabad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Hadgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Himayatnagar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kandhar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kinwat",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Loha",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mahur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mudkhed",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mukhed",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Naigaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nanded",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Umri",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Nandurbar",
+    "talukas": [
+      {
+        "name": "Akkalkuwa",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Akrani (Dhadgaon)",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nandurbar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Navapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shahada",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Talode",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Nashik",
+    "talukas": [
+      {
+        "name": "Baglan (Satana)",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Chandwad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Deola",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Dindori",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Igatpuri",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kalwan",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Malegaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nandgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Nashik",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Niphad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Peth",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sinnar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Surgana",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Trimbakeshwar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Yeola",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Palghar",
+    "talukas": [
+      {
+        "name": "Dahanu",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Jawhar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mokhada",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Palghar",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Talasari",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Vasai",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Vikramgad",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Wada",
+        "is_disaster_affected": false
+      }
+    ]
+  },
+  {
+    "name": "Parbhani",
+    "talukas": [
+      {
+        "name": "Gangakhed",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Jintur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Manwath",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Palam",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Parbhani",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Pathri",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Purna",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Selu",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sonpeth",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Pune",
+    "talukas": [
+      {
+        "name": "Ambegaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Baramati",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Bhor",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Daund",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Haveli",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Indapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Junnar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Khed",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Maval",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Mulshi",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Pune City",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Purandar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shirur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Velhe",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Raigad",
+    "talukas": [
+      {
+        "name": "Alibag",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Karjat",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Khalapur",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Mahad",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Mangaon",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Mhasala",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Murud",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Panvel",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Pen",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Poladpur",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Roha",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Shrivardhan",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sudhagad (Pali)",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Tala",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Uran",
+        "is_disaster_affected": false
+      }
+    ]
+  },
+  {
+    "name": "Ratnagiri",
+    "talukas": [
+      {
+        "name": "Chiplun",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Dapoli",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Guhagar",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Khed",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Lanja",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mandangad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Rajapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Ratnagiri",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sangameshwar",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Sangli",
+    "talukas": [
+      {
+        "name": "Atpadi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Jat",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kadegaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kavathe-Mahankal",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Khanapur (Vita)",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Miraj",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Palus",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Shirala",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Tasgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Walwa",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Satara",
+    "talukas": [
+      {
+        "name": "Jaoli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Karad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Khandala",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Khatav",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Koregaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mahabaleshwar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Man",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Patan",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Phaltan",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Satara",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Wai",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Sindhudurg",
+    "talukas": [
+      {
+        "name": "Devgad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Dodamarg",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kankavli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kudal",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Malvan",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sawantwadi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Vaibhavwadi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Vengurla",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Solapur",
+    "talukas": [
+      {
+        "name": "Akkalkot",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Barshi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Karmala",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Madha",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Malshiras",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mangalvedhe",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mohol",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Pandharpur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sangole",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Solapur North",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Solapur South",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Thane",
+    "talukas": [
+      {
+        "name": "Ambarnath",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Bhiwandi",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Kalyan",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Murbad",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Shahapur",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Thane",
+        "is_disaster_affected": false
+      },
+      {
+        "name": "Ulhasnagar",
+        "is_disaster_affected": false
+      }
+    ]
+  },
+  {
+    "name": "Wardha",
+    "talukas": [
+      {
+        "name": "Arvi",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Ashti",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Deoli",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Hinganghat",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Karanja",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Samudrapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Seloo",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Wardha",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Washim",
+    "talukas": [
+      {
+        "name": "Karanja",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Malegaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mangrulpir",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Manora",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Risod",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Washim",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Yavatmal",
+    "talukas": [
+      {
+        "name": "Arni",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Babulgaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Darwha",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Digras",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Ghatanji",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kalamb",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kelapur (Pandharkawada)",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Mahagaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Maregaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Ner",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Pusad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Ralegaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Umarkhed",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Wani",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Yavatmal",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Zari-Jamani",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Dharashiv",
+    "talukas": [
+      {
+        "name": "Bhum",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Dharashiv",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kalamb",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Lohara",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Paranda",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Tuljapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Umarga",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Washi",
+        "is_disaster_affected": true
+      }
+    ]
+  },
+  {
+    "name": "Chhatrapati Sambhajinagar",
+    "talukas": [
+      {
+        "name": "Chhatrapati Sambhajinagar",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Gangapur",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Kannad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Khuldabad",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Paithan",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Phulambri",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Sillod",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Soegaon",
+        "is_disaster_affected": true
+      },
+      {
+        "name": "Vaijapur",
+        "is_disaster_affected": true
+      }
+    ]
+  }
+]
