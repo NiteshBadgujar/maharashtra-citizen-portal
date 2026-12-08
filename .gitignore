@@ -7,3 +7,6 @@ node_modules/
 dist/
 .vite/
 __pycache__/
+security_issues.md
+security.md
+plan.md
