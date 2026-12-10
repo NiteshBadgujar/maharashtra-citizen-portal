@@ -7,9 +7,9 @@ from app.config import DEV_MODE, COOKIE_SECURE, JWT_SESSION_EXPIRE_HOURS
 from app.database import get_db
 from app.limiter import limiter
 from app.models.models import OTPPurpose, User
-from app.schemas.schemas import Login, LoginVerify, SendOTP, VerifyOTP
+from app.schemas.schemas import Login, LoginVerify, PasswordLogin, SendOTP, VerifyOTP
 from app.services.otp_service import OTPService
-from app.utils.security import create_session_token, create_verification_token
+from app.utils.security import create_session_token, create_verification_token, verify_password
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -75,6 +75,27 @@ def login_verify(request: Request, payload: LoginVerify, response: Response, db:
     identifier = normalize_target(payload.identifier)
     user = db.query(User).filter((User.mobile == identifier) | (User.email == identifier)).first()
     if not user or not OTPService.verify(db, identifier, OTPPurpose.login, payload.otp):
+        raise HTTPException(400, "Invalid credentials")
+
+    token = create_session_token(str(user.id))
+    response.set_cookie(
+        "session",
+        token,
+        httponly=True,
+        secure=COOKIE_SECURE,
+        samesite="strict",
+        max_age=JWT_SESSION_EXPIRE_HOURS * 3600,
+        path="/",
+    )
+    return {"message": "Login successful"}
+
+
+@router.post("/password-login")
+@limiter.limit("5/15minutes")
+def password_login(request: Request, payload: PasswordLogin, response: Response, db: Session = Depends(get_db)):
+    identifier = normalize_target(payload.identifier)
+    user = db.query(User).filter((User.mobile == identifier) | (User.email == identifier)).first()
+    if not user or not user.password_hash or not verify_password(payload.password, user.password_hash):
         raise HTTPException(400, "Invalid credentials")
 
     token = create_session_token(str(user.id))

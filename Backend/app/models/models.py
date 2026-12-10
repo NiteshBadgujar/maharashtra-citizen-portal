@@ -61,8 +61,10 @@ class User(Base):
     marital_status: Mapped[MaritalStatus] = mapped_column(Enum(MaritalStatus), nullable=False)
     mobile: Mapped[str] = mapped_column(String(10), unique=True, index=True, nullable=False)
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True, nullable=False)
+    password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
     profession: Mapped[Profession] = mapped_column(Enum(Profession), nullable=False)
     address: Mapped[str] = mapped_column(Text, nullable=False)
+    proof_of_address_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
     district_id: Mapped[int] = mapped_column(ForeignKey("districts.id"), nullable=False)
     taluka_id: Mapped[int] = mapped_column(ForeignKey("talukas.id"), nullable=False)
     is_disaster_affected: Mapped[bool] = mapped_column(Boolean, nullable=False)
@@ -71,6 +73,10 @@ class User(Base):
     last_login: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+
+    @property
+    def has_proof_of_address(self) -> bool:
+        return bool(self.proof_of_address_path)
 
 
 class OTPLog(Base):

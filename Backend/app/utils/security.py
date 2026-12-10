@@ -4,6 +4,7 @@ import secrets
 from datetime import datetime, timedelta, timezone
 
 from jose import jwt
+from passlib.context import CryptContext
 
 from app.config import (
     JWT_SESSION_EXPIRE_HOURS,
@@ -12,6 +13,19 @@ from app.config import (
 )
 
 ALGORITHM = "HS256"
+password_context = CryptContext(
+    schemes=["pbkdf2_sha256"],
+    pbkdf2_sha256__rounds=600_000,
+    deprecated="auto",
+)
+
+
+def hash_password(password: str) -> str:
+    return password_context.hash(password)
+
+
+def verify_password(password: str, password_hash: str) -> bool:
+    return password_context.verify(password, password_hash)
 
 
 def generate_otp() -> str:

@@ -38,14 +38,14 @@ class Login(BaseModel):
     identifier: str
 
 
+class PasswordLogin(BaseModel):
+    identifier: str
+    password: str = Field(min_length=1, max_length=128)
+
+
 class LoginVerify(BaseModel):
     identifier: str
     otp: str = Field(pattern=r"^\d{6}$")
-
-
-class DuplicateCheck(BaseModel):
-    mobile: str
-    email: EmailStr
 
 
 class Registration(BaseModel):
@@ -55,12 +55,11 @@ class Registration(BaseModel):
     marital_status: str
     mobile: str
     email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
     profession: str
     address: str = Field(min_length=2, max_length=2000)
     district_id: int
     taluka_id: int
-    mobile_verification_token: str
-    email_verification_token: str
 
     @field_validator("full_name", "address")
     @classmethod
@@ -82,7 +81,6 @@ class Registration(BaseModel):
     def normalize_email(cls, value: EmailStr) -> str:
         return str(value).lower()
 
-
 class UserOut(BaseModel):
     id: str
     full_name: str
@@ -96,6 +94,7 @@ class UserOut(BaseModel):
     district_id: int
     taluka_id: int
     is_disaster_affected: bool
+    has_proof_of_address: bool
     mobile_verified: bool
     email_verified: bool
     model_config = {"from_attributes": True}

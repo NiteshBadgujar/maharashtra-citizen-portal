@@ -21,3 +21,4 @@ JWT_SESSION_EXPIRE_HOURS = int(os.getenv("JWT_SESSION_EXPIRE_HOURS", "24"))
 FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "http://localhost:3000")
 COOKIE_SECURE = os.getenv("COOKIE_SECURE", "true" if APP_ENV == "production" else "false").lower() == "true"
 BASE_DIR = Path(__file__).resolve().parent.parent
+
