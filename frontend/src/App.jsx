@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowLeft, ArrowRight, BadgeCheck, Check, ChevronDown, CircleHelp, ClipboardCheck,
-  FileText, Landmark, LogIn, LogOut, Mail, MapPin, Menu, Pencil, Phone, ShieldCheck,
-  UserRound, UserRoundPlus, X,
+  ArrowLeft, ArrowRight, BadgeCheck, Check, CircleHelp, ClipboardCheck,
+  FileText, Landmark, LogIn, LogOut, Menu, Pencil, Phone, ShieldCheck,
+  UserRoundPlus, X,
 } from 'lucide-react';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
 const emptyRegistration = {
-  full_name: '', age: '', gender: '', marital_status: '', mobile: '', email: '',
+  full_name: '', age: '', gender: '', marital_status: '', mobile: '', email: '', password: '',
   profession: '', address: '', district_id: '', taluka_id: '',
 };
 
@@ -16,7 +16,7 @@ async function request(path, options = {}) {
     ...options,
     credentials: 'include',
     headers: {
-      'Content-Type': 'application/json',
+      ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
       ...options.headers,
     },
   });
@@ -43,11 +43,11 @@ function App() {
   const [busy, setBusy] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [registration, setRegistration] = useState(emptyRegistration);
+  const [proofFile, setProofFile] = useState(null);
   const [districts, setDistricts] = useState([]);
   const [talukas, setTalukas] = useState([]);
   const [profileTalukas, setProfileTalukas] = useState([]);
-  const [verifiedTokens, setVerifiedTokens] = useState({ mobile: '', email: '' });
-  const [login, setLogin] = useState({ identifier: '', otp: '', sent: false });
+  const [login, setLogin] = useState({ identifier: '', password: '' });
   const [edit, setEdit] = useState(null);
 
   useEffect(() => {
@@ -110,79 +110,31 @@ function App() {
     }));
   }
 
-  async function sendRegistrationOtps(event) {
-    event.preventDefault();
-    setBusy(true);
-    setNotice(null);
-    try {
-      const mobile = normalizeMobile(registration.mobile);
-      const duplicate = await request('/users/check-duplicate', {
-        method: 'POST',
-        body: JSON.stringify({ mobile, email: registration.email.trim().toLowerCase() }),
-      });
-      if (duplicate.mobile_taken || duplicate.email_taken) {
-        throw new Error(duplicate.mobile_taken ? 'This mobile number is already registered.' : 'This email address is already registered.');
-      }
-      const [mobileResult, emailResult] = await Promise.all([
-        request('/auth/send-otp', {
-          method: 'POST',
-          body: JSON.stringify({ target: mobile, purpose: 'mobile_verify' }),
-        }),
-        request('/auth/send-otp', {
-          method: 'POST',
-          body: JSON.stringify({ target: registration.email.trim().toLowerCase(), purpose: 'email_verify' }),
-        }),
-      ]);
-      void mobileResult;
-      void emailResult;
-      setVerifiedTokens({ mobile: '', email: '' });
-      navigate('register-verify');
-      showNotice('success', 'Verification codes sent. Enter each 6-digit OTP to continue.');
-    } catch (error) {
-      showNotice('error', error.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function verifyRegistrationTarget(targetKey, purpose, otp) {
-    const target = targetKey === 'mobile'
-      ? normalizeMobile(registration.mobile)
-      : registration.email.trim().toLowerCase();
-    const result = await request('/auth/verify-otp', {
-      method: 'POST',
-      body: JSON.stringify({ target, purpose, otp }),
-    });
-    setVerifiedTokens((current) => ({ ...current, [targetKey]: result.verification_token }));
-    showNotice('success', `${targetKey === 'mobile' ? 'Mobile number' : 'Email address'} verified.`);
-  }
-
   async function finishRegistration(event) {
     event.preventDefault();
     setBusy(true);
     setNotice(null);
     try {
-      if (!verifiedTokens.mobile || !verifiedTokens.email) {
-        throw new Error('Verify both your mobile number and email address first.');
-      }
+      if (!proofFile) throw new Error('Upload proof of address to continue.');
+      const formData = new FormData();
+      Object.entries({
+        ...registration,
+        age: Number(registration.age),
+        district_id: Number(registration.district_id),
+        taluka_id: Number(registration.taluka_id),
+        mobile: normalizeMobile(registration.mobile),
+        email: registration.email.trim().toLowerCase(),
+      }).forEach(([key, value]) => formData.append(key, String(value)));
+      formData.append('proof_of_address', proofFile);
       await request('/users/register', {
         method: 'POST',
-        body: JSON.stringify({
-          ...registration,
-          age: Number(registration.age),
-          district_id: Number(registration.district_id),
-          taluka_id: Number(registration.taluka_id),
-          mobile: normalizeMobile(registration.mobile),
-          email: registration.email.trim().toLowerCase(),
-          mobile_verification_token: verifiedTokens.mobile,
-          email_verification_token: verifiedTokens.email,
-        }),
+        body: formData,
       });
       setRegistration(emptyRegistration);
-      setVerifiedTokens({ mobile: '', email: '' });
-      setLogin((current) => ({ ...current, identifier: normalizeMobile(registration.mobile), sent: false, otp: '' }));
+      setProofFile(null);
+      setLogin({ identifier: normalizeMobile(registration.mobile), password: '' });
       navigate('login');
-      showNotice('success', 'Registration complete. Sign in with your registered mobile or email.');
+      showNotice('success', 'Registration complete. Sign in with your mobile number or email and password.');
     } catch (error) {
       showNotice('error', error.message);
     } finally {
@@ -190,7 +142,7 @@ function App() {
     }
   }
 
-  async function sendLoginOtp(event) {
+  async function passwordLogin(event) {
     event.preventDefault();
     setBusy(true);
     setNotice(null);
@@ -198,27 +150,9 @@ function App() {
       const identifier = login.identifier.trim().includes('@')
         ? login.identifier.trim().toLowerCase()
         : normalizeMobile(login.identifier);
-      await request('/auth/login', {
+      await request('/auth/password-login', {
         method: 'POST',
-        body: JSON.stringify({ identifier }),
-      });
-      setLogin((current) => ({ ...current, identifier, sent: true }));
-      showNotice('success', 'If an account exists, an OTP has been sent.');
-    } catch (error) {
-      showNotice('error', error.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function verifyLogin(event) {
-    event.preventDefault();
-    setBusy(true);
-    setNotice(null);
-    try {
-      await request('/auth/login/verify', {
-        method: 'POST',
-        body: JSON.stringify({ identifier: login.identifier, otp: login.otp }),
+        body: JSON.stringify({ identifier, password: login.password }),
       });
       const profile = await request('/users/me');
       setUser(profile);
@@ -257,7 +191,7 @@ function App() {
     } finally {
       setAuthenticated(false);
       setUser(null);
-      setLogin({ identifier: '', otp: '', sent: false });
+      setLogin({ identifier: '', password: '' });
       navigate('home');
     }
   }
@@ -305,16 +239,13 @@ function App() {
 
       {view === 'home' && <Home onNavigate={navigate} />}
       {view === 'register' && <RegistrationForm
-        data={registration} districts={districts} talukas={talukas} busy={busy} onChange={updateRegistration}
-        onSubmit={sendRegistrationOtps} onBack={() => navigate('home')}
-      />}
-      {view === 'register-verify' && <RegistrationVerify
-        data={registration} verified={verifiedTokens} busy={busy} onVerify={verifyRegistrationTarget}
-        onContinue={finishRegistration} onBack={() => navigate('register')}
+        data={registration} districts={districts} talukas={talukas} proofFile={proofFile} busy={busy}
+        onChange={updateRegistration} onProofChange={(event) => setProofFile(event.target.files?.[0] || null)}
+        onSubmit={finishRegistration} onBack={() => navigate('home')}
       />}
       {view === 'login' && <LoginView
         login={login} busy={busy} onChange={(event) => setLogin((current) => ({ ...current, [event.target.name]: event.target.value }))}
-        onSend={sendLoginOtp} onVerify={verifyLogin} onRegister={() => navigate('register')}
+        onSubmit={passwordLogin} onRegister={() => navigate('register')}
       />}
       {view === 'dashboard' && <Dashboard user={user} district={userDistrict} onNavigate={navigate} />}
       {view === 'profile' && <Profile user={user} district={userDistrict} taluka={userTaluka} onBack={() => navigate('dashboard')} onEdit={() => { setEdit({
@@ -336,7 +267,7 @@ function Home({ onNavigate }) {
           <div className="hero-copy">
             <p className="eyebrow"><Landmark size={15} /> Maharashtra Government · Citizen Services</p>
             <h1>One record.<br /><span>Every service.</span></h1>
-            <p className="hero-description">A secure public registration system for Maharashtra residents. Create and manage your citizen record with verified contact details.</p>
+            <p className="hero-description">A secure public registration system for Maharashtra residents. Create and manage your citizen record with your personal details and address proof.</p>
             <div className="hero-actions">
               <button className="button button-primary" onClick={() => onNavigate('register')}><UserRoundPlus size={17} /> New registration <ArrowRight size={16} /></button>
               <button className="button button-outline" onClick={() => onNavigate('login')}><LogIn size={17} /> Citizen login</button>
@@ -360,8 +291,8 @@ function Home({ onNavigate }) {
           <div className="section-heading"><p className="eyebrow">A simple, secure process</p><h2>Citizen services, clearly organised.</h2></div>
           <div className="service-list">
             <article><span className="service-number">01</span><div className="service-icon"><UserRoundPlus size={20} /></div><div><h3>Create your record</h3><p>Enter your personal and residential details in one guided registration.</p></div><ArrowRight className="service-arrow" size={17} /></article>
-            <article><span className="service-number">02</span><div className="service-icon"><ClipboardCheck size={20} /></div><div><h3>Verify your details</h3><p>Confirm your mobile number and email with one-time passwords.</p></div><ArrowRight className="service-arrow" size={17} /></article>
-            <article><span className="service-number">03</span><div className="service-icon"><FileText size={20} /></div><div><h3>Manage your profile</h3><p>Sign in securely to review or update your citizen profile.</p></div><ArrowRight className="service-arrow" size={17} /></article>
+            <article><span className="service-number">02</span><div className="service-icon"><FileText size={20} /></div><div><h3>Provide address proof</h3><p>Upload a PDF, JPG or PNG document that shows your residential address.</p></div><ArrowRight className="service-arrow" size={17} /></article>
+            <article><span className="service-number">03</span><div className="service-icon"><ClipboardCheck size={20} /></div><div><h3>Manage your profile</h3><p>Sign in with your password to review or update your citizen profile.</p></div><ArrowRight className="service-arrow" size={17} /></article>
           </div>
         </div>
       </section>
@@ -386,11 +317,11 @@ function Field({ label, name, value, onChange, type = 'text', required = true, p
   </label>;
 }
 
-function RegistrationForm({ data, districts, talukas, busy, onChange, onSubmit, onBack }) {
+function RegistrationForm({ data, districts, talukas, proofFile, busy, onChange, onProofChange, onSubmit, onBack }) {
   return <main className="page-main">
     <div className="form-shell">
-      <PageIntro eyebrow="New citizen record" title="Citizen registration" description="Complete your details below. You’ll verify your mobile number and email before your record is created." back={onBack} />
-      <div className="progress-line"><span className="progress-current" /><div><b>01</b><span>Personal details</span></div><div><b>02</b><span>Contact verification</span></div><div><b>03</b><span>Registration complete</span></div></div>
+      <PageIntro eyebrow="New citizen record" title="Citizen registration" description="Complete your details, create a password and upload a document that shows your residential address." back={onBack} />
+      <div className="progress-line"><span className="progress-current" /><div><b>01</b><span>Your details</span></div><div><b>02</b><span>Address proof</span></div><div><b>03</b><span>Create record</span></div></div>
       <form className="form-panel" onSubmit={onSubmit}>
         <section className="form-section"><div className="form-section-title"><span>01</span><div><h2>Personal information</h2><p>Tell us a little about yourself.</p></div></div>
           <div className="form-grid">
@@ -401,10 +332,11 @@ function RegistrationForm({ data, districts, talukas, busy, onChange, onSubmit, 
             <Field label="Profession" name="profession" value={data.profession} onChange={onChange}><select name="profession" value={data.profession} onChange={onChange} required><option value="">Select profession</option><option>Student</option><option>Employee</option><option>Farmer</option><option>Other</option></select></Field>
           </div>
         </section>
-        <section className="form-section"><div className="form-section-title"><span>02</span><div><h2>Contact information</h2><p>Both details must be verified to create your record.</p></div></div>
+        <section className="form-section"><div className="form-section-title"><span>02</span><div><h2>Contact information</h2><p>Use a mobile number or email address you can access.</p></div></div>
           <div className="form-grid">
             <Field label="Mobile number" name="mobile" value={data.mobile} onChange={onChange} type="tel" inputMode="tel" placeholder="10-digit mobile number" maxLength="14" />
             <Field label="Email address" name="email" value={data.email} onChange={onChange} type="email" placeholder="name@example.com" />
+            <Field label="Create password" name="password" value={data.password} onChange={onChange} type="password" placeholder="At least 8 characters" minLength="8" maxLength="128" autoComplete="new-password" />
           </div>
         </section>
         <section className="form-section"><div className="form-section-title"><span>03</span><div><h2>Residential information</h2><p>Choose your district and taluka.</p></div></div>
@@ -414,51 +346,25 @@ function RegistrationForm({ data, districts, talukas, busy, onChange, onSubmit, 
             <Field label="Full residential address" name="address" value={data.address} onChange={onChange} placeholder="House / street, locality, city and PIN code" className="span-2"><textarea name="address" value={data.address} onChange={onChange} rows="3" minLength="2" maxLength="2000" placeholder="House / street, locality, city and PIN code" required /></Field>
           </div>
         </section>
-        <div className="form-actions"><p><ShieldCheck size={16} /> Your contact details will be verified using OTP.</p><button className="button button-primary" type="submit" disabled={busy}>{busy ? 'Sending codes…' : 'Continue to verification'} {!busy && <ArrowRight size={16} />}</button></div>
+        <section className="form-section"><div className="form-section-title"><span>04</span><div><h2>Proof of address</h2><p>Upload a current document that shows your residential address.</p></div></div>
+          <label className="field proof-upload"><span>Address proof <b aria-hidden="true">*</b></span><input type="file" name="proof_of_address" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={onProofChange} required /><small>{proofFile ? proofFile.name : 'PDF, JPG or PNG · Maximum 5 MB'}</small></label>
+        </section>
+        <div className="form-actions"><p><ShieldCheck size={16} /> Your document is stored privately with your citizen record.</p><button className="button button-primary" type="submit" disabled={busy}>{busy ? 'Creating record…' : 'Create citizen record'} {!busy && <ArrowRight size={16} />}</button></div>
       </form>
     </div>
   </main>;
 }
 
-function OtpPanel({ kind, target, verified, busy, onVerify }) {
-  const [otp, setOtp] = useState('');
-  const [localError, setLocalError] = useState('');
-  async function submit(event) {
-    event.preventDefault();
-    setLocalError('');
-    try { await onVerify(kind, kind === 'mobile' ? 'mobile_verify' : 'email_verify', otp); }
-    catch (error) { setLocalError(error.message); }
-  }
-  return <section className={`otp-panel ${verified ? 'otp-verified' : ''}`}>
-    <div className="otp-panel-head"><div className="otp-icon">{kind === 'mobile' ? <Phone size={19} /> : <Mail size={19} />}</div><div><h2>{kind === 'mobile' ? 'Mobile number' : 'Email address'}</h2><p>{target || 'Not provided'}</p></div><span className={`status-badge ${verified ? 'verified' : ''}`}>{verified ? <><Check size={13} /> Verified</> : 'Awaiting OTP'}</span></div>
-    {!verified && <form onSubmit={submit} className="otp-form"><label className="field"><span>6-digit OTP</span><input value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" placeholder="000000" required pattern="\d{6}" /></label><button className="button button-primary" disabled={busy || otp.length !== 6}>{busy ? 'Verifying…' : 'Verify'}</button></form>}
-    {localError && <p className="field-error" role="alert">{localError}</p>}
-  </section>;
-}
-
-function RegistrationVerify({ data, verified, busy, onVerify, onContinue, onBack }) {
-  return <main className="page-main"><div className="form-shell narrow-shell">
-    <PageIntro eyebrow="Secure verification" title="Verify your contact details" description="Enter the one-time passwords sent to your mobile number and email address. Both are required to complete registration." back={onBack} backLabel="Back to details" />
-    <div className="info-banner"><ShieldCheck size={18} /><p>For your security, each verification code is valid for 5 minutes. Codes are sent through the delivery service configured by the portal.</p></div>
-    <div className="otp-stack">
-      <OtpPanel kind="mobile" target={`+91 ${normalizeMobile(data.mobile)}`} verified={Boolean(verified.mobile)} busy={busy} onVerify={onVerify} />
-      <OtpPanel kind="email" target={data.email} verified={Boolean(verified.email)} busy={busy} onVerify={onVerify} />
-    </div>
-    <div className="verify-actions"><button className="text-back" onClick={onBack}><ArrowLeft size={16} /> Edit details</button><button className="button button-primary" disabled={busy || !verified.mobile || !verified.email} onClick={onContinue}>{busy ? 'Completing…' : 'Complete registration'} <ArrowRight size={16} /></button></div>
-  </div></main>;
-}
-
-function LoginView({ login, busy, onChange, onSend, onVerify, onRegister }) {
+function LoginView({ login, busy, onChange, onSubmit, onRegister }) {
   return <main className="page-main auth-main"><div className="auth-shell">
-    <div className="auth-side"><div className="auth-side-mark"><ShieldCheck size={30} /></div><p className="eyebrow">Secure citizen access</p><h2>Your services,<br />in one place.</h2><p>Sign in to review your citizen profile and keep your details current.</p><div className="auth-side-footer"><ShieldCheck size={15} /> OTP-protected sign in</div></div>
-    <div className="auth-form"><PageIntro eyebrow="Returning citizen" title="Citizen login" description="Sign in using the mobile number or email address linked to your record." back={onRegister} backLabel="New registration" />
-      <form onSubmit={login.sent ? onVerify : onSend}>
+    <div className="auth-side"><div className="auth-side-mark"><ShieldCheck size={30} /></div><p className="eyebrow">Secure citizen access</p><h2>Your services,<br />in one place.</h2><p>Sign in to review your citizen profile and keep your details current.</p><div className="auth-side-footer"><ShieldCheck size={15} /> Password-protected sign in</div></div>
+    <div className="auth-form"><PageIntro eyebrow="Returning citizen" title="Citizen login" description="Sign in using the mobile number or email address and password linked to your record." back={onRegister} backLabel="New registration" />
+      <form onSubmit={onSubmit}>
         <Field label="Mobile number or email address" name="identifier" value={login.identifier} onChange={onChange} placeholder="Enter your registered contact" autoComplete="username" />
-        {login.sent && <><div className="info-banner compact"><BadgeCheck size={17} /><p>If an account exists, an OTP has been sent to your registered contact.</p></div><Field label="6-digit OTP" name="otp" value={login.otp} onChange={(event) => onChange({ target: { name: 'otp', value: event.target.value.replace(/\D/g, '').slice(0, 6) } })} placeholder="000000" inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" />
-          <button className="text-link resend-link" type="button" onClick={onSend}>Send another code</button></>}
-        <button className="button button-primary full-button" type="submit" disabled={busy || (login.sent && login.otp.length !== 6)}>{busy ? 'Please wait…' : login.sent ? 'Verify and sign in' : 'Send login OTP'} <ArrowRight size={16} /></button>
+        <Field label="Password" name="password" value={login.password} onChange={onChange} type="password" autoComplete="current-password" maxLength="128" />
+        <button className="button button-primary full-button" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={16} /></button>
       </form>
-      <div className="auth-footnote"><ShieldCheck size={15} /> Your login is verified with a one-time password.</div>
+      <div className="auth-footnote"><ShieldCheck size={15} /> Your password is stored as a secure hash.</div>
     </div>
   </div></main>;
 }
@@ -467,13 +373,13 @@ function Dashboard({ user, district, onNavigate }) {
   if (!user) return <main className="dashboard-loading"><span className="loading-mark"><ShieldCheck size={25} /></span><p>Loading your citizen record…</p></main>;
   return <main className="dashboard-main">
     <div className="dashboard-topline"><span>MAHARASHTRA CITIZEN PORTAL</span><span className="dashboard-online"><i /> SECURE SESSION</span></div>
-    <div className="dashboard-welcome"><div><p className="dashboard-kicker">Citizen dashboard / {district}</p><h1>Welcome back, {user.full_name.split(' ')[0]}.</h1><p>Your citizen record is active and your contact details are verified.</p></div><div className="avatar-block">{user.full_name.split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</div></div>
+    <div className="dashboard-welcome"><div><p className="dashboard-kicker">Citizen dashboard / {district}</p><h1>Welcome back, {user.full_name.split(' ')[0]}.</h1><p>Your citizen record is active and your address proof is on file.</p></div><div className="avatar-block">{user.full_name.split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</div></div>
     <div className="dashboard-grid">
       <section className="dashboard-panel record-panel"><div className="dashboard-panel-head"><div><p className="dashboard-label">YOUR CITIZEN RECORD</p><h2>Profile overview</h2></div><button className="dark-icon-button" aria-label="Open profile" title="Open profile" onClick={() => onNavigate('profile')}><ArrowRight size={18} /></button></div>
         <div className="record-row"><span>Full name</span><strong>{user.full_name}</strong></div><div className="record-row"><span>District</span><strong>{district}</strong></div><div className="record-row"><span>Registered mobile</span><strong>{user.mobile}</strong></div><div className="record-row"><span>Record status</span><strong className="status-active"><Check size={14} /> Active</strong></div>
         <button className="dashboard-link" onClick={() => onNavigate('profile')}>View full profile <ArrowRight size={15} /></button>
       </section>
-      <section className="dashboard-panel verification-panel"><p className="dashboard-label">SECURITY STATUS</p><div className="verification-symbol"><BadgeCheck size={25} /></div><h2>Contact verified</h2><p>Your mobile number and email address are verified and linked to this citizen record.</p><div className="verify-line"><span>Mobile</span><strong><Check size={13} /> Verified</strong></div><div className="verify-line"><span>Email</span><strong><Check size={13} /> Verified</strong></div></section>
+      <section className="dashboard-panel verification-panel"><p className="dashboard-label">RECORD STATUS</p><div className="verification-symbol"><BadgeCheck size={25} /></div><h2>{user.has_proof_of_address ? 'Address proof received' : 'Address proof needed'}</h2><p>{user.has_proof_of_address ? 'Your registration includes a document showing your residential address.' : 'No proof-of-address document is attached to this record.'}</p><div className="verify-line"><span>Account access</span><strong><Check size={13} /> Password</strong></div><div className="verify-line"><span>Address proof</span><strong>{user.has_proof_of_address ? <><Check size={13} /> On file</> : 'Not on file'}</strong></div></section>
     </div>
     <div className="dashboard-bottom"><span><ShieldCheck size={15} /> Protected citizen session</span><span>Need help? Call <a href="tel:18001208040">1800-120-8040</a></span></div>
   </main>;
@@ -485,8 +391,8 @@ function Profile({ user, district, taluka, onBack, onEdit }) {
     <div className="profile-head"><PageIntro eyebrow="Your citizen record" title="My profile" description="Review the personal, contact and residential details associated with your citizen record." back={onBack} backLabel="Back to dashboard" /><button className="button button-primary" onClick={onEdit}><Pencil size={16} /> Edit profile</button></div>
     <div className="profile-panel">
       <ProfileSection title="Personal information"><ProfileValue label="Full name" value={user.full_name} /><ProfileValue label="Age" value={user.age} /><ProfileValue label="Gender" value={user.gender} /><ProfileValue label="Marital status" value={user.marital_status} /></ProfileSection>
-      <ProfileSection title="Contact information"><ProfileValue label="Mobile number" value={<>{user.mobile} <span className="verified-inline"><Check size={13} /> Verified</span></>} /><ProfileValue label="Email address" value={<>{user.email} <span className="verified-inline"><Check size={13} /> Verified</span></>} /></ProfileSection>
-      <ProfileSection title="Professional and residential information"><ProfileValue label="Profession" value={user.profession} /><ProfileValue label="District" value={district} /><ProfileValue label="Taluka" value={taluka || '—'} /><ProfileValue label="Full address" value={user.address} wide /><ProfileValue label="Disaster-affected area" value={user.is_disaster_affected ? 'Yes' : 'No'} /></ProfileSection>
+      <ProfileSection title="Contact information"><ProfileValue label="Mobile number" value={user.mobile} /><ProfileValue label="Email address" value={user.email} /></ProfileSection>
+      <ProfileSection title="Professional and residential information"><ProfileValue label="Profession" value={user.profession} /><ProfileValue label="District" value={district} /><ProfileValue label="Taluka" value={taluka || '—'} /><ProfileValue label="Full address" value={user.address} wide /><ProfileValue label="Proof of address" value={user.has_proof_of_address ? 'On file' : 'Not provided'} /><ProfileValue label="Disaster-affected area" value={user.is_disaster_affected ? 'Yes' : 'No'} /></ProfileSection>
     </div>
   </div></main>;
 }
@@ -496,7 +402,7 @@ function ProfileValue({ label, value, wide }) { return <div className={wide ? 'p
 
 function EditProfile({ data, busy, onChange, onSubmit, onCancel }) {
   return <main className="page-main"><div className="form-shell narrow-shell">
-    <PageIntro eyebrow="Citizen record" title="Edit profile" description="Update your personal and residential information. Mobile and email changes require OTP verification." back={onCancel} backLabel="Cancel edits" />
+    <PageIntro eyebrow="Citizen record" title="Edit profile" description="Update your personal and residential information." back={onCancel} backLabel="Cancel edits" />
     <form className="form-panel edit-form" onSubmit={onSubmit}><div className="form-grid">
       <Field label="Full name" name="full_name" value={data.full_name} onChange={onChange} className="span-2" minLength="2" maxLength="150" />
       <Field label="Age" name="age" value={data.age} onChange={onChange} type="number" min="5" max="120" />
